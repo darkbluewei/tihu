@@ -213,11 +213,20 @@ final class MeshBuilder {
                 let t = Float(k) / Float(samples)
                 let t2 = t * t
                 let t3 = t2 * t
-                let a = p1 * 2
-                let b = (p2 - p0) * t
-                let c = (p0 * 2 - p1 * 5 + p2 * 4 - p3) * t2
-                let d = (p1 * 3 - p0 - p2 * 3 + p3) * t3
-                out.append((a + b + c + d) * 0.5)
+                let a: V3 = p1 * 2
+                let b: V3 = (p2 - p0) * t
+                var cc: V3 = p0 * 2
+                cc = cc - p1 * 5
+                cc = cc + p2 * 4
+                cc = cc - p3
+                let c: V3 = cc * t2
+                var dd: V3 = p1 * 3
+                dd = dd - p0
+                dd = dd - p2 * 3
+                dd = dd + p3
+                let d: V3 = dd * t3
+                let sum: V3 = a + b + c + d
+                out.append(sum * 0.5)
                 rr.append(lerpF(r1, r2, t))
             }
         }

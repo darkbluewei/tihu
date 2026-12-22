@@ -76,7 +76,10 @@ enum TexKit {
             let dx = (H(x + 1, y) - H(x - 1, y)) * strength
             let dy = (H(x, y + 1) - H(x, y - 1)) * strength
             let l = (dx * dx + dy * dy + 1).squareRoot()
-            return ((-dx / l) * 0.5 + 0.5, (-dy / l) * 0.5 + 0.5, (1 / l) * 0.5 + 0.5, 1)
+            let nx: Float = (-dx / l) * 0.5 + 0.5
+            let ny: Float = (-dy / l) * 0.5 + 0.5
+            let nz: Float = (1 / l) * 0.5 + 0.5
+            return (nx, ny, nz, 1)
         }
     }
 
@@ -102,7 +105,10 @@ enum TexKit {
 
     static func grayNoise(_ n: Int, base: Float, amp: Float, freq: Int) -> CGImage {
         make(n, n) { x, y in
-            let v = base + (Noise.fbm(Float(x) / Float(n) * Float(freq), Float(y) / Float(n) * Float(freq), octaves: 3, period: freq) - 0.5) * amp
+            let fx: Float = Float(x) / Float(n) * Float(freq)
+            let fy: Float = Float(y) / Float(n) * Float(freq)
+            let nv: Float = Noise.fbm(fx, fy, octaves: 3, period: freq)
+            let v: Float = base + (nv - 0.5) * amp
             return (v, v, v, 1)
         }
     }

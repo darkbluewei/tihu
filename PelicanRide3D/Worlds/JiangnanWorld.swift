@@ -116,10 +116,15 @@ final class JiangnanWorld: World {
         let steps = 18
         for i in 0..<steps {
             let t = th0 + (Float.pi - 2 * th0) * (Float(i) + 0.5) / Float(steps)
-            let p = V3(cx + Rr * cos(t), cy + Rr * sin(t), 0)
+            let px: Float = cx + Rr * cos(t)
+            let py: Float = cy + Rr * sin(t)
+            let p = V3(px, py, 0)
             bridge.addBox(center: p, size: V3(0.9, 0.38, 2.7), rotation: quatZ(t + Float.pi / 2))
             for s: Float in [-1, 1] {
-                let q = V3(cx + (Rr + 0.3) * cos(t), cy + (Rr + 0.3) * sin(t), s * 1.25)
+                let rr2: Float = Rr + 0.3
+                let qx: Float = cx + rr2 * cos(t)
+                let qy: Float = cy + rr2 * sin(t)
+                let q = V3(qx, qy, s * 1.25)
                 bridge.addBox(center: q, size: V3(0.9, 0.2, 0.14), rotation: quatZ(t + Float.pi / 2))
             }
         }

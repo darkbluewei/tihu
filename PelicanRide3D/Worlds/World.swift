@@ -189,7 +189,11 @@ enum Props {
         n.addChildNode(trunk.node(bark))
         let crown = MeshBuilder()
         crown.addEllipsoid(center: V3(-1.0, 3.7, 0), radii: V3(1.4, 0.55, 1.4), segments: 14, rings: 8,
-                           bump: { d in 0.15 * sin(d.x * 7) * cos(d.z * 6) })
+                           bump: { (d: V3) -> Float in
+                               let a: Float = sin(d.x * 7)
+                               let b: Float = cos(d.z * 6)
+                               return 0.15 * a * b
+                           })
         for _ in 0..<46 {
             let a = rng.range(0, 2 * Float.pi)
             let r = rng.range(0.4, 1.6)
@@ -214,7 +218,11 @@ enum Props {
             let c = V3(rng.range(-0.8, 0.8), 3.1 + rng.range(-0.2, 1.1), rng.range(-0.8, 0.8))
             let r = V3(repeating: rng.range(0.9, 1.4))
             let k = Float(i)
-            let bump: (V3) -> Float = { d in 0.12 * sin(d.x * 5 + k) * cos(d.z * 4 + k) }
+            let bump: (V3) -> Float = { (d: V3) -> Float in
+                let a: Float = sin(d.x * 5 + k)
+                let b: Float = cos(d.z * 4 + k)
+                return 0.12 * a * b
+            }
             crown.addEllipsoid(center: c, radii: r, segments: 12, rings: 8, bump: bump)
             cap.addEllipsoid(center: c + V3(0, 0.04, 0), radii: r * 1.02, segments: 12, rings: 8, lat: 0...0.3, bump: bump)
         }

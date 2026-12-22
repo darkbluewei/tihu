@@ -63,7 +63,9 @@ final class ChinatownWorld: World {
                                           wall: wc * 0.55, seed: i * 7 + si * 3 + 1)
                 let facade = M.litFacade(pair, emission: 1.3)
                 let upperH = h - 4.2
-                let block = makeBox(V3(9.0, upperH, 11.4), at: V3(s * 9.5, 4.2 + upperH / 2, z), M.pbr(NSColor(srgbRed: CGFloat(wc.x * 0.5), green: CGFloat(wc.y * 0.5), blue: CGFloat(wc.z * 0.5), alpha: 1), rough: 0.9))
+                let blockColor = NSColor(srgbRed: CGFloat(wc.x * 0.5), green: CGFloat(wc.y * 0.5), blue: CGFloat(wc.z * 0.5), alpha: 1)
+                let blockY: Float = 4.2 + upperH / 2
+                let block = makeBox(V3(9.0, upperH, 11.4), at: V3(s * 9.5, blockY, z), M.pbr(blockColor, rough: 0.9))
                 proto.addChildNode(block)
                 let fp = makeScreen(width: 11.0, height: upperH - 0.2, at: V3(s * 4.98, 4.2 + upperH / 2, z), facade)
                 fp.simdEulerAngles = V3(0, s > 0 ? -Float.pi / 2 : Float.pi / 2, 0)

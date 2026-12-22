@@ -260,7 +260,9 @@ final class Director: NSObject, ObservableObject {
                 let u = Float(p.x / view.bounds.width)
                 let v = Float(1 - p.y / view.bounds.height)
                 uv = V2(u, v)
-                let edge = smoothf(-0.1, 0.1, u) * smoothf(-0.1, 0.1, 1 - u) * smoothf(-0.1, 0.1, v) * smoothf(-0.1, 0.1, 1 - v)
+                let e1: Float = smoothf(-0.1, 0.1, u) * smoothf(-0.1, 0.1, 1 - u)
+                let e2: Float = smoothf(-0.1, 0.1, v) * smoothf(-0.1, 0.1, 1 - v)
+                let edge: Float = e1 * e2
                 if frame % 4 == 0 {
                     let hits = scene.rootNode.hitTestWithSegment(from: sv(cam), to: sv(far), options: [
                         SCNHitTestOption.searchMode.rawValue: SCNHitTestSearchMode.any.rawValue,

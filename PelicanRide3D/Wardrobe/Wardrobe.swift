@@ -81,7 +81,8 @@ enum Wardrobe {
             n.addChildNode(tail.node(main))
             let stripes = MeshBuilder()
             for i in 0..<3 {
-                stripes.addBox(center: V3(0.07 + 0.012 * Float(i) * 0, 0.12 + Float(i) * 0.10, -0.168), size: V3(0.072, 0.025, 0.027), rotation: quatZ(0.12))
+                let sy: Float = 0.12 + Float(i) * 0.10
+                stripes.addBox(center: V3(0.07, sy, -0.168), size: V3(0.072, 0.025, 0.027), rotation: quatZ(0.12))
             }
             n.addChildNode(stripes.node(accent))
         default: // raincoat

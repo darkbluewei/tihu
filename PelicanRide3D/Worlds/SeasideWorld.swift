@@ -76,7 +76,11 @@ final class SeasideWorld: World {
             let r = V3(rng.range(0.5, 1.4), rng.range(0.4, 1.0), rng.range(0.5, 1.4))
             let seed = rng.range(0, 10)
             rocks.addEllipsoid(center: c, radii: r, segments: 10, rings: 7,
-                               bump: { d in 0.25 * sin(d.x * 4 + seed) * cos(d.z * 5 + seed) })
+                               bump: { (d: V3) -> Float in
+                                   let a: Float = sin(d.x * 4 + seed)
+                                   let b: Float = cos(d.z * 5 + seed)
+                                   return 0.25 * a * b
+                               })
         }
         proto.addChildNode(rocks.node(rockMat))
 
@@ -84,7 +88,11 @@ final class SeasideWorld: World {
         let lh = SCNNode()
         let base = MeshBuilder()
         base.addEllipsoid(center: V3(0, 0, 0), radii: V3(5, 2.2, 5), segments: 16, rings: 8,
-                          bump: { d in 0.2 * sin(d.x * 6) * cos(d.z * 5) })
+                          bump: { (d: V3) -> Float in
+                              let a: Float = sin(d.x * 6)
+                              let b: Float = cos(d.z * 5)
+                              return 0.2 * a * b
+                          })
         lh.addChildNode(base.node(rockMat))
         let tw = MeshBuilder(), band = MeshBuilder()
         for i in 0..<5 {
