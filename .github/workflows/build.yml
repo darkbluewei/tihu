@@ -25,7 +25,7 @@ jobs:
 
       - name: Build (Release, unsigned)
         run: |
-          set -o pipefail
+          set +e
           xcodebuild \
             -project PelicanRide3D.xcodeproj \
             -scheme PelicanRide3D \
@@ -35,7 +35,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build.log
+            build > build.log 2>&1
+          STATUS=$?
+          echo "xcodebuild exit code: $STATUS"
+          if [ $STATUS -ne 0 ]; then
+            echo "================ COMPILER ERRORS ================"
+            grep -E "error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -80
+            echo "================================================="
+          fi
+          exit $STATUS
 
       - name: Package .app
         run: |
